@@ -6,7 +6,9 @@
     "start": "expo start",
     "android": "expo run:android",
     "ios": "expo run:ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "test": "jest",
+    "test:coverage": "jest --coverage --runInBand"
   },
   "dependencies": {
     "@expo/vector-icons": "^14.1.0",
@@ -35,8 +37,33 @@
   },
   "devDependencies": {
     "@babel/core": "^7.25.0",
+    "@testing-library/react-native": "^14.1.0",
+    "@types/jest": "^29.5.14",
     "@types/react": "~19.0.10",
+    "jest": "~29.7.0",
+    "jest-expo": "~53.0.14",
+    "test-renderer": "^1.0.0",
     "typescript": "~5.8.0"
   },
-  "private": true
+  "private": true,
+  "jest": {
+    "preset": "jest-expo",
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/$1"
+    },
+    "collectCoverageFrom": [
+      "scr/**/*.{ts,tsx}",
+      "app/**/*.{ts,tsx}",
+      "!**/*.d.ts"
+    ],
+    "coverageDirectory": "coverage",
+    "coverageReporters": [
+      "text",
+      "lcov",
+      "html"
+    ],
+    "transformIgnorePatterns": [
+      "node_modules/(?!((jest-)?react-native|@react-native(-community)?|expo(nent)?|expo-[^/]+|@expo(nent)?/.*|@react-navigation/.*|@reduxjs/toolkit|immer|use-sync-external-store|react-redux)/)"
+    ]
+  }
 }
