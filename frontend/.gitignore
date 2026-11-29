@@ -32,3 +32,6 @@ npm-debug.*
 yarn-debug.*
 yarn-error.*
 .DS_Store
+
+# Jest coverage reports
+/coverage/
