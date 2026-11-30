@@ -689,8 +689,9 @@ useEffect(() => {
               />
 
               <Text style={styles.modalLabel}>Преподаватель</Text>
-              <TouchableOpacity 
-                style={styles.modalPickerButton} 
+              <TouchableOpacity
+                testID="postpone-teacher-picker"
+                style={styles.modalPickerButton}
                 onPress={() => setShowTeacherPicker(!showTeacherPicker)}
               >
                 <Text style={styles.modalPickerButtonText}>
@@ -705,6 +706,7 @@ useEffect(() => {
                     {allTeachers.map((teacher) => (
                       <TouchableOpacity
                         key={teacher.id}
+                        testID={`postpone-teacher-option-${teacher.id}`}
                         style={[
                           styles.teacherOption,
                           newTeacher === teacher.name && styles.teacherOptionSelected
